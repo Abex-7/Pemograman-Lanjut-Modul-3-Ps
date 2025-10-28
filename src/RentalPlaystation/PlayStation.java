@@ -1,44 +1,29 @@
 package RentalPlaystation;
 
 /**
- * Kelas PlayStation merepresentasikan data konsol PlayStation yang bisa disewa.
+ * Kelas yang merepresentasikan data PlayStation.
+ * Menyimpan jenis dan tarif sewa per jam.
+ *
+ * @author Asharo
+ * @version 1.0
  */
 public class PlayStation {
-    private String nama;
-    private double hargaSewaPerJam;
+    private String jenis;
+    private double tarif;
 
-    /**
-     * Konstruktor PlayStation.
-     * @param nama Nama tipe PlayStation
-     * @param hargaSewaPerJam Harga sewa per jam
-     */
-    public PlayStation(String nama, double hargaSewaPerJam) {
-        this.nama = nama;
-        this.hargaSewaPerJam = hargaSewaPerJam;
+    public PlayStation(String jenis, double tarif) {
+        this.jenis = jenis;
+        this.tarif = tarif;
     }
 
-    /**
-     * Mendapatkan nama PlayStation.
-     * @return Nama PlayStation
-     */
-    public String getNama() {
-        return nama;
+    public String getJenis() {
+        return jenis;
     }
 
-    /**
-     * Mendapatkan harga sewa per jam.
-     * @return Harga sewa per jam
-     */
-    public double getHargaSewaPerJam() {
-        return hargaSewaPerJam;
-    }
-
-    /**
-     * Menampilkan informasi PlayStation.
-     */
-    public void tampilkanInfo() {
-        System.out.println("Nama PS: " + nama + " | Harga per jam: Rp" + hargaSewaPerJam);
+    public double getTarif() {
+        return tarif;
     }
 }
+
 
 

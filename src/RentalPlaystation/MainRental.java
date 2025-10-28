@@ -1,43 +1,50 @@
 package RentalPlaystation;
-import java.util.ArrayList;
-import java.util.Scanner;
 
 import java.util.Scanner;
 
 /**
- * Kelas utama untuk menjalankan program Rental PlayStation.
+ * Kelas utama untuk menjalankan program rental PlayStation.
+ * Sekarang sudah mendukung fitur diskon.
+ *
+ * @author Asharo
+ * @version 1.1
  */
 public class MainRental {
-    /**
-     * Metode utama (entry point program).
-     * @param args Argumen baris perintah
-     */
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        System.out.println("=== Program Rental PlayStation ===");
-        System.out.print("Masukkan nama pelanggan: ");
+        System.out.println("=== Rental PlayStation Ngops Der ===");
+        System.out.print("Masukkan nama penyewa: ");
         String nama = input.nextLine();
 
-        System.out.println("Pilih tipe PlayStation:");
-        System.out.println("1. PS 4 - Rp5000/jam");
-        System.out.println("2. PS 5 - Rp10000/jam");
+        System.out.println("\nPilih jenis PS:");
+        System.out.println("1. PS3 (Rp5000/jam)");
+        System.out.println("2. PS4 (Rp8000/jam)");
+        System.out.println("3. PS5 (Rp12000/jam)");
         System.out.print("Pilihan: ");
         int pilihan = input.nextInt();
 
         PlayStation ps;
-        if (pilihan == 1) {
-            ps = new PlayStation("PS 4", 5000);
-        } else {
-            ps = new PlayStation("PS 5", 10000);
+        switch (pilihan) {
+            case 1 -> ps = new PlayStation("PS3", 5000);
+            case 2 -> ps = new PlayStation("PS4", 8000);
+            case 3 -> ps = new PlayStation("PS5", 12000);
+            default -> {
+                System.out.println("Pilihan tidak valid, default PS3 dipilih.");
+                ps = new PlayStation("PS3", 5000);
+            }
         }
 
-        System.out.print("Lama sewa (jam): ");
-        int lama = input.nextInt();
+        System.out.print("Masukkan durasi sewa (jam): ");
+        int durasi = input.nextInt();
 
-        Sewa sewa = new Sewa(ps, lama);
-        sewa.tampilNota();
+        System.out.print("Apakah penyewa adalah member? (true/false): ");
+        boolean isMember = input.nextBoolean();
 
-        System.out.println("\nTerima kasih telah menggunakan layanan kami, " + nama + "!");
+        // Buat objek sewa dan tampilkan nota
+        Sewa sewa = new Sewa(nama, durasi, ps, isMember);
+        sewa.tampilkanNota();
+
+        input.close();
     }
 }
